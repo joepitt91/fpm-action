@@ -2,6 +2,9 @@
 
 Build package using fpm.
 
+**NOTE:** Do NOT pass `--package` - this is hard coded in the action to ensure the target folder
+exists and the package file can be detected.
+
 ## Inputs
 
 * **args** (required): The command line arguments to run fpm with.
@@ -55,7 +58,6 @@ jobs:
             --maintainer "My Name <me@domain.tld>"
             --name my-app
             --output-type deb
-            --package dist
             --url "https://github.com/my-org/my-app"
             --vendor "My Org"
             --version "${{ github.ref_name }}"
