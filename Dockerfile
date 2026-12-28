@@ -1,7 +1,6 @@
 FROM ruby:4.1.0-trixie
 RUN apt-get update && apt-get install -y --no-install-recommends \
     binutils \
-    bsdtar \
     bzip2 \
     cpio \
     dpkg-dev \
