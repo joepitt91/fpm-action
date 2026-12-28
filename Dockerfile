@@ -1,5 +1,5 @@
 FROM ruby:4.1.0-trixie
-RUN RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     binutils \
     bsdtar \
     bzip2 \
