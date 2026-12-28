@@ -1,0 +1,33 @@
+---
+name: Effing Package Management (FPM)
+description: Build package using fpm and uploads it as a workflow artifact
+author: joepitt91
+inputs:
+  args:
+    description: Arguments to pass directly to the fpm CLI
+    required: true
+  artifact-name:
+    description: Name of the uploaded GitHub artifact
+    required: false
+    default: fpm-package
+  retention-days:
+    description: Days to retain the artifact (0 = repo default)
+    required: false
+    default: '0'
+outputs:
+  package-path:
+    description: Path to the generated package file
+    value: ${{ steps.fpm.outputs.package-path }}
+runs:
+  using: composite
+  steps:
+    - name: Run fpm
+      id: fpm
+      uses: docker://ghcr.io/joepitt91/fpm-action:1.18.0
+      with:
+        args: ${{ inputs.args }}
+
+    - name: Package Path
+      shell: bash
+      run: |
+        echo "Generated package: ${{ steps.fpm.outputs.package-path }}"

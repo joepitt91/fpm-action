@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "Disable docker self lookup",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["ghcr.io/joepitt91/fpm-action"],
+      "enabled": false
+    },
+    {
+      "description": "Group Ruby base image, fpm gem, and action.yml image tag into a single PR",
+      "matchDepNames": ["ruby", "fpm"],
+      "groupName": "fpm and ruby base image"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Update fpm version in Dockerfile",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": [
+        "gem install(?: --no-document)? (?<depName>\\S+) -v (?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "rubygems"
+    },
+    {
+      "customType": "regex",
+      "description": "Keep action.yml image tag synchronized with fpm version on RubyGems",
+      "managerFilePatterns": ["/^action\\.yml$/"],
+      "matchStrings": [
+        "docker://ghcr\\.io/joepitt91/fpm-action:(?<currentValue>\\S+)"
+      ],
+      "depNameTemplate": "fpm",
+      "datasourceTemplate": "rubygems"
+    }
+  ]
+}
